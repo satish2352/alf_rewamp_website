@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-alf text-white;
+  }
+
+  /* Visible, accessible focus */
+  :focus-visible {
+    @apply outline-none ring-2 ring-amber-brand ring-offset-2 ring-offset-white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Section eyebrow — clean dot + uppercase text (no box, no lines) */
+  .overline {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase leading-none tracking-[0.12em] text-alf;
+  }
+  .overline::before {
+    content: '';
+    @apply h-1.5 w-1.5 rounded-full bg-alf;
+  }
+  /* Eyebrow for dark backgrounds */
+  .overline-invert {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase leading-none tracking-[0.12em] text-white;
+  }
+  .overline-invert::before {
+    content: '';
+    @apply h-1.5 w-1.5 rounded-full bg-amber-brand;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-semibold text-alf transition-colors hover:text-alf-600;
+  }
+
+  /* Glassmorphism panel for dark sections */
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-md;
+  }
+
+  /* Red gradient text accent */
+  .text-gradient {
+    @apply bg-gradient-to-r from-alf to-amber-brand bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  /* Engineering blueprint grid */
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .bg-grid-dark {
+    background-image: linear-gradient(rgba(21, 23, 28, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(21, 23, 28, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Subtle film grain for depth on dark sections */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* Brand duotone treatment: turns any photo into cohesive charcoal/red industrial texture */
+  .duotone {
+    filter: grayscale(100%) contrast(1.08) brightness(0.92);
+  }
+  .duotone-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(215, 42, 40, 0.35) 0%, rgba(21, 23, 28, 0.55) 55%, rgba(21, 23, 28, 0.92) 100%);
+    mix-blend-mode: multiply;
+  }
+
+  /* Infinite marquee */
+  .animate-marquee {
+    animation: marquee 28s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
