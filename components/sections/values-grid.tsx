@@ -21,7 +21,7 @@ export function ValuesGrid() {
       />
       <span
         aria-hidden
-        className="animate-alf-drift pointer-events-none absolute -left-36 top-1/3 -z-20 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.09)_0%,transparent_68%)] blur-3xl"
+        className="hidden md:block animate-alf-drift pointer-events-none absolute -left-36 top-1/3 -z-20 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.09)_0%,transparent_68%)] blur-3xl"
       />
 
       <div className="container relative">

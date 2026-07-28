@@ -73,8 +73,8 @@ export default function ManufacturingPage() {
             </p>
           </>
         }
-        image="/images/alf/wp89d4b1f5_05.jpg"
-        imageAlt="Chassis assembly line"
+        image="/images/alf/hd.png"
+        imageAlt="Hydraulic press line"
         bg="gray"
       />
 

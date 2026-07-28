@@ -11,12 +11,7 @@ type Props = {
   as?: keyof typeof motion;
 };
 
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  y = 28,
-}: Props) {
+export function Reveal({ children, className, delay = 0, y = 28 }: Props) {
   const reduce = useReducedMotion();
   return (
     <motion.div

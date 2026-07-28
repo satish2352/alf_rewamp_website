@@ -26,7 +26,9 @@ export function CtaStrip({ eyebrow, title, description, cta }: Props) {
             />
             <div className="relative">
               {eyebrow && (
-                <span className="pill bg-white/15 text-white mb-4">{eyebrow}</span>
+                <span className="pill bg-white/15 text-white mb-4">
+                  {eyebrow}
+                </span>
               )}
               <h2 className="max-w-[20ch] text-white">{title}</h2>
               {description && (

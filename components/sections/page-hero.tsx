@@ -102,11 +102,11 @@ export function PageHero({
       {/* Ambient glows */}
       <span
         aria-hidden
-        className="animate-alf-drift pointer-events-none absolute -left-40 top-1/3 -z-10 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.20)_0%,transparent_68%)] blur-3xl"
+        className="hidden md:block animate-alf-drift pointer-events-none absolute -left-40 top-1/3 -z-10 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.20)_0%,transparent_68%)] blur-3xl"
       />
       <span
         aria-hidden
-        className="animate-alf-float pointer-events-none absolute -right-32 -top-24 -z-10 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.16)_0%,transparent_66%)] blur-3xl"
+        className="hidden md:block animate-alf-float pointer-events-none absolute -right-32 -top-24 -z-10 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.16)_0%,transparent_66%)] blur-3xl"
       />
       {/* Engineering grid + blueprint hairline */}
       <span

@@ -15,9 +15,22 @@ export function VisionMissionCSR() {
         />
         <Reveal>
           <div className="grid gap-6 md:grid-cols-3">
-            <Card icon={<Eye className="h-7 w-7" />} label={vision.label} body={vision.body} />
-            <Card icon={<Target className="h-7 w-7" />} label={mission.label} body={mission.body} />
-            <Card icon={<Heart className="h-7 w-7" />} label={csr.label} body={csr.body} cta />
+            <Card
+              icon={<Eye className="h-7 w-7" />}
+              label={vision.label}
+              body={vision.body}
+            />
+            <Card
+              icon={<Target className="h-7 w-7" />}
+              label={mission.label}
+              body={mission.body}
+            />
+            <Card
+              icon={<Heart className="h-7 w-7" />}
+              label={csr.label}
+              body={csr.body}
+              cta
+            />
           </div>
         </Reveal>
       </div>

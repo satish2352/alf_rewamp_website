@@ -15,7 +15,7 @@ export function StatsStrip({ items, variant = "dark", className }: Props) {
       className={cn(
         variant === "dark" ? "bg-alf-ink text-white" : "bg-white",
         "py-2",
-        className
+        className,
       )}
     >
       <div className="container">
@@ -23,7 +23,9 @@ export function StatsStrip({ items, variant = "dark", className }: Props) {
           className={cn(
             "grid border-y",
             variant === "dark" ? "border-white/10" : "border-alf-border",
-            items.length === 4 ? "grid-cols-2 md:grid-cols-4" : "grid-cols-2 md:grid-cols-3"
+            items.length === 4
+              ? "grid-cols-2 md:grid-cols-4"
+              : "grid-cols-2 md:grid-cols-3",
           )}
         >
           {items.map((s, i) => (
@@ -37,7 +39,9 @@ export function StatsStrip({ items, variant = "dark", className }: Props) {
                   : "border-alf-border [&:nth-child(odd)]:border-r md:[&:nth-child(odd)]:border-r-0 [&:not(:nth-last-child(-n+2))]:border-b md:[&:not(:nth-last-child(-n+2))]:border-b-0",
                 // Desktop: right border between consecutive items (unchanged from before)
                 i < items.length - 1 &&
-                  (variant === "dark" ? "md:border-r md:border-white/10" : "md:border-r md:border-alf-border")
+                  (variant === "dark"
+                    ? "md:border-r md:border-white/10"
+                    : "md:border-r md:border-alf-border"),
               )}
             >
               <div className="alf-accent-gradient font-heading text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold leading-none tracking-tight">
@@ -46,7 +50,9 @@ export function StatsStrip({ items, variant = "dark", className }: Props) {
               <div
                 className={cn(
                   "mt-2 font-heading text-[13px] font-semibold uppercase tracking-[0.14em]",
-                  variant === "dark" ? "text-white/70" : "text-muted-foreground"
+                  variant === "dark"
+                    ? "text-white/70"
+                    : "text-muted-foreground",
                 )}
               >
                 {s.label}

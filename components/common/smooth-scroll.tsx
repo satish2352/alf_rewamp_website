@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { setLenis } from "@/lib/lenis";
 
 /**
  * Site-wide inertial scrolling. Every scroll-driven animation on the site
@@ -22,6 +23,8 @@ export function SmoothScroll() {
       smoothWheel: true,
       touchMultiplier: 1.6,
     });
+
+    setLenis(lenis);
 
     let frame = 0;
     const raf = (time: number) => {
@@ -48,6 +51,7 @@ export function SmoothScroll() {
     return () => {
       document.removeEventListener("click", onAnchorClick);
       cancelAnimationFrame(frame);
+      setLenis(null);
       lenis.destroy();
     };
   }, []);

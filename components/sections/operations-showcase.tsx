@@ -58,7 +58,7 @@ const stages: Stage[] = [
       "Dedicated chassis & suspension lines",
     ],
     spec: "Tandem press lines",
-    image: "/images/alf/wp1b2a55a3_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Press shop",
     href: "/manufacturing",
   },
@@ -75,7 +75,7 @@ const stages: Stage[] = [
       "In-house tool design centre at Nasik",
     ],
     spec: "1000T – 5000T",
-    image: "/images/alf/wpcbf34fe7_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Hydroforming press line",
     href: "/hydroforming",
   },
@@ -92,7 +92,7 @@ const stages: Stage[] = [
       "Consistent edge quality on complex profiles",
     ],
     spec: "12+ machines",
-    image: "/images/alf/wpdb7cad7a_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "3D laser cutting cell",
     href: "/manufacturing",
   },
@@ -109,7 +109,7 @@ const stages: Stage[] = [
       "Tighter component accuracies",
     ],
     spec: "Across all plants",
-    image: "/images/alf/wp1a2f9e51_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "CNC bending machine",
     href: "/manufacturing",
   },
@@ -126,7 +126,7 @@ const stages: Stage[] = [
       "Khed City facility near Pune",
     ],
     spec: "CQI-9 compliant",
-    image: "/images/alf/wp91611f77_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Khed City hot stamping facility",
     href: "/hot-forming",
   },
@@ -143,7 +143,7 @@ const stages: Stage[] = [
       "Continuously expanded over 15 years",
     ],
     spec: "100% robotised",
-    image: "/images/alf/wp45630696_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Robotic welding line",
     href: "/manufacturing",
   },
@@ -160,7 +160,7 @@ const stages: Stage[] = [
       "ACC zinc-based powder coating",
     ],
     spec: "ACC + CED lines",
-    image: "/images/alf/wpf6ec91fd_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Surface coating line",
     href: "/manufacturing",
   },
@@ -203,11 +203,11 @@ export function OperationsShowcase() {
       />
       <span
         aria-hidden
-        className="animate-alf-drift pointer-events-none absolute -left-52 top-1/4 -z-20 h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.12)_0%,transparent_68%)] blur-3xl"
+        className="hidden md:block animate-alf-drift pointer-events-none absolute -left-52 top-1/4 -z-20 h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.12)_0%,transparent_68%)] blur-3xl"
       />
       <span
         aria-hidden
-        className="animate-alf-float pointer-events-none absolute -right-44 top-8 -z-20 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.10)_0%,transparent_66%)] blur-3xl"
+        className="hidden md:block animate-alf-float pointer-events-none absolute -right-44 top-8 -z-20 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.10)_0%,transparent_66%)] blur-3xl"
       />
       <span
         aria-hidden
@@ -270,12 +270,19 @@ export function OperationsShowcase() {
               process in between — forming, cutting, welding and coating — runs
               inside the ALF network.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <span className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#111111]">
+                Built for
+              </span>
               {segments.map((segment) => (
                 <span
                   key={segment}
-                  className="rounded-full border border-[#111111]/10 bg-white/70 px-3.5 py-1.5 font-heading text-[12px] font-semibold text-[#666666] backdrop-blur-sm"
+                  className="group/chip inline-flex items-center gap-2 rounded-full border border-[#E31E24]/30 bg-[linear-gradient(140deg,rgba(227,30,36,0.10)_0%,rgba(255,194,74,0.08)_100%)] px-4 py-2 font-heading text-[12px] font-bold text-[#E31E24] shadow-[0_10px_22px_-16px_rgba(227,30,36,0.9)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#E31E24] hover:bg-[linear-gradient(140deg,#E31E24_0%,#B11217_100%)] hover:text-white hover:shadow-[0_14px_26px_-12px_rgba(227,30,36,0.95)]"
                 >
+                  <span
+                    aria-hidden
+                    className="h-1.5 w-1.5 rounded-full bg-[#E31E24] transition-colors duration-300 group-hover/chip:bg-white"
+                  />
                   {segment}
                 </span>
               ))}
@@ -420,7 +427,7 @@ export function OperationsShowcase() {
             </AnimatePresence>
 
             {/* Floating KPI cards around the image */}
-            <div className="mt-5 grid grid-cols-3 gap-3 lg:mt-0 lg:block">
+            <div className="mt-5 grid grid-cols-3 gap-3 xl:mt-0 xl:block">
               {kpis.map((kpi, i) => (
                 <motion.div
                   key={kpi.label}
@@ -433,10 +440,10 @@ export function OperationsShowcase() {
                     delay: 0.2 + i * 0.12,
                   }}
                   className={cn(
-                    "rounded-2xl border border-white/70 bg-white/75 px-4 py-3.5 shadow-[0_22px_44px_-26px_rgba(17,17,17,0.6)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-[#E31E24]/35 lg:absolute lg:w-[188px] lg:px-5 lg:py-4",
-                    i === 0 && "lg:-right-6 lg:top-10",
-                    i === 1 && "lg:-left-6 lg:bottom-24",
-                    i === 2 && "lg:-right-6 lg:bottom-10",
+                    "rounded-2xl border border-white/70 bg-white/75 px-4 py-3.5 shadow-[0_22px_44px_-26px_rgba(17,17,17,0.6)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-[#E31E24]/35 xl:absolute xl:w-[188px] xl:px-5 xl:py-4",
+                    i === 0 && "xl:-right-6 xl:top-10",
+                    i === 1 && "xl:-left-6 xl:bottom-24",
+                    i === 2 && "xl:-right-6 xl:bottom-10",
                   )}
                 >
                   <div className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.035em] text-[#E31E24] lg:text-[28px]">

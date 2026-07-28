@@ -74,7 +74,7 @@ export function RatingsRecognition() {
       />
       <span
         aria-hidden
-        className="animate-alf-float pointer-events-none absolute -right-32 top-0 -z-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.09)_0%,transparent_68%)] blur-3xl"
+        className="hidden md:block animate-alf-float pointer-events-none absolute -right-32 top-0 -z-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.09)_0%,transparent_68%)] blur-3xl"
       />
 
       <div className="container relative">

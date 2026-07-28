@@ -90,7 +90,7 @@ export function CompanyOverview() {
             <div className="relative">
               <div className="group relative aspect-[16/11] overflow-hidden rounded-[24px] shadow-[0_34px_70px_-34px_rgba(15,23,42,0.6)]">
                 <Image
-                  src="/images/alf/wp89d4b1f5_05.jpg"
+                  src="/images/alf/hd.png"
                   alt="Chassis production line"
                   fill
                   quality={92}

@@ -24,7 +24,7 @@ export function ProductGrid({
   return (
     <section
       className={cn(
-        bg === "gray" ? "bg-alf-surface py-16 md:py-20" : "py-16 md:py-20"
+        bg === "gray" ? "bg-alf-surface py-16 md:py-20" : "py-16 md:py-20",
       )}
     >
       <div className="container">
@@ -105,7 +105,9 @@ function PortfolioCard({ item }: { item: ProductCategory }) {
         <h4 className="mt-2 font-heading text-[16px] font-bold leading-snug text-alf-ink">
           {item.title}
         </h4>
-        <p className="mt-1.5 text-sm text-muted-foreground">{item.description}</p>
+        <p className="mt-1.5 text-sm text-muted-foreground">
+          {item.description}
+        </p>
       </div>
     </article>
   );

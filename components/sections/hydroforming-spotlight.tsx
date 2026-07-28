@@ -19,7 +19,7 @@ export function HydroformingSpotlight() {
           <Reveal>
             <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
               <Image
-                src="/images/alf/wpcbf34fe7_05.jpg"
+                src="/images/alf/hd.png"
                 alt="Hydroforming press line"
                 fill
                 quality={90}
@@ -66,9 +66,7 @@ function PressTile({ ton, count }: { ton: string; count: string }) {
       <div className="mt-2 font-heading text-[13px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
         Press
       </div>
-      {count && (
-        <div className="mt-1 text-xs text-alf-text/60">{count}</div>
-      )}
+      {count && <div className="mt-1 text-xs text-alf-text/60">{count}</div>}
     </div>
   );
 }

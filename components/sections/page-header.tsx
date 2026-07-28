@@ -14,7 +14,15 @@ export function PageHeader({ crumbs, title, lead, image }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-alf-ink pb-12 pt-16 text-white md:pb-16 md:pt-24">
       <div className="absolute inset-0 -z-20">
-        <Image src={image} alt="" fill priority quality={90} sizes="100vw" className="object-cover opacity-60" />
+        <Image
+          src={image}
+          alt=""
+          fill
+          priority
+          quality={90}
+          sizes="100vw"
+          className="object-cover opacity-60"
+        />
       </div>
       <div
         className="absolute inset-0 -z-10"
@@ -36,7 +44,9 @@ export function PageHeader({ crumbs, title, lead, image }: Props) {
                   ) : (
                     <span>{c.label}</span>
                   )}
-                  {i < crumbs.length - 1 && <span className="text-white/30">/</span>}
+                  {i < crumbs.length - 1 && (
+                    <span className="text-white/30">/</span>
+                  )}
                 </li>
               ))}
             </ol>

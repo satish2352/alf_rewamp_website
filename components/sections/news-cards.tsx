@@ -48,7 +48,7 @@ const milestones: Milestone[] = [
     description:
       "ALF Engineering Pvt Ltd is established in 1980 — and grows into a leading, much-awarded supplier to OEs in India across chassis frames, cradles and suspension assemblies.",
     location: "Mumbai, Maharashtra",
-    image: "/images/alf/wp89d4b1f5_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Chassis assembly line",
     href: "/about",
   },
@@ -61,7 +61,7 @@ const milestones: Milestone[] = [
     description:
       "Seven hydroforming presses from 1000T to 5000T, supported by a dedicated design centre at Nasik taking customers from concept through to production.",
     location: "Nasik, Maharashtra",
-    image: "/images/alf/wpcbf34fe7_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Hydroforming press line",
     href: "/hydroforming",
   },
@@ -74,7 +74,7 @@ const milestones: Milestone[] = [
     description:
       "A state-of-the-art press-hardened steel facility for Hot Stamped Parts at Khedcity near Pune, equipped by AP&T, Benteler and ISGEC.",
     location: "Khedcity, near Pune",
-    image: "/images/alf/wp91611f77_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Khed City hot stamping facility",
     href: "/hot-forming",
   },
@@ -87,7 +87,7 @@ const milestones: Milestone[] = [
     description:
       "New frame assembly capacity at Talegaon and Nasik, extending the network to 14 facilities producing over 1,700 frames every day.",
     location: "Talegaon & Nasik",
-    image: "/images/alf/wp45630696_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Robotic frame assembly line",
     href: "/manufacturing",
   },
@@ -100,7 +100,7 @@ const milestones: Milestone[] = [
     description:
       "ALF is setting up two further Greenfield plants, alongside a Product Engineering Division delivering full service supplier capability for chassis engineering.",
     location: "Pan-India network",
-    image: "/images/alf/wp9616411c_05.jpg",
+    image: "/images/alf/hd.png",
     imageAlt: "Robotic welding line for automotive chassis",
     href: "/product-design",
   },
@@ -138,11 +138,11 @@ export function NewsCards() {
       />
       <span
         aria-hidden
-        className="animate-alf-drift pointer-events-none absolute -left-40 top-1/4 -z-20 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.10)_0%,transparent_68%)] blur-3xl"
+        className="hidden md:block animate-alf-drift pointer-events-none absolute -left-40 top-1/4 -z-20 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.10)_0%,transparent_68%)] blur-3xl"
       />
       <span
         aria-hidden
-        className="animate-alf-float pointer-events-none absolute -right-32 top-1/2 -z-20 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.08)_0%,transparent_66%)] blur-3xl"
+        className="hidden md:block animate-alf-float pointer-events-none absolute -right-32 top-1/2 -z-20 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.08)_0%,transparent_66%)] blur-3xl"
       />
       <span
         aria-hidden

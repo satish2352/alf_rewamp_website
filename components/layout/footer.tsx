@@ -38,7 +38,11 @@ export function Footer() {
             <FooterHeading>Company</FooterHeading>
             <div className="flex flex-col gap-2.5 text-[15px]">
               {navItems.map((n) => (
-                <Link key={n.href} href={n.href} className="hover:text-alf-red transition-colors">
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  className="hover:text-alf-red transition-colors"
+                >
                   {n.label}
                 </Link>
               ))}
@@ -49,12 +53,42 @@ export function Footer() {
           <div>
             <FooterHeading>Highlights</FooterHeading>
             <div className="flex flex-col gap-2.5 text-[15px]">
-              <Link href="/about" className="hover:text-alf-red transition-colors">40+ Years of Expertise</Link>
-              <Link href="/about" className="hover:text-alf-red transition-colors">14 Manufacturing Facilities</Link>
-              <Link href="/hydroforming" className="hover:text-alf-red transition-colors">7 Hydroforming Presses</Link>
-              <Link href="/hot-forming" className="hover:text-alf-red transition-colors">Hot Stamping Plant</Link>
-              <Link href="/about" className="hover:text-alf-red transition-colors">CRISIL SME 1 · Highest</Link>
-              <Link href="/about" className="hover:text-alf-red transition-colors">EcoVadis Sustainability</Link>
+              <Link
+                href="/about"
+                className="hover:text-alf-red transition-colors"
+              >
+                40+ Years of Expertise
+              </Link>
+              <Link
+                href="/about"
+                className="hover:text-alf-red transition-colors"
+              >
+                14 Manufacturing Facilities
+              </Link>
+              <Link
+                href="/hydroforming"
+                className="hover:text-alf-red transition-colors"
+              >
+                7 Hydroforming Presses
+              </Link>
+              <Link
+                href="/hot-forming"
+                className="hover:text-alf-red transition-colors"
+              >
+                Hot Stamping Plant
+              </Link>
+              <Link
+                href="/about"
+                className="hover:text-alf-red transition-colors"
+              >
+                CRISIL SME 1 · Highest
+              </Link>
+              <Link
+                href="/about"
+                className="hover:text-alf-red transition-colors"
+              >
+                EcoVadis Sustainability
+              </Link>
             </div>
           </div>
 
@@ -62,7 +96,9 @@ export function Footer() {
           <div>
             <FooterHeading>Get in Touch</FooterHeading>
             <div className="text-[14px] leading-7">
-              <strong className="font-heading font-bold text-white">Registered Office</strong>
+              <strong className="font-heading font-bold text-white">
+                Registered Office
+              </strong>
               <br />
               {siteConfig.registeredOffice.line1}
               <br />
@@ -73,12 +109,18 @@ export function Footer() {
                 {siteConfig.phone}
               </ContactRow>
               <ContactRow icon={<Mail className="h-3.5 w-3.5" />}>
-                <Link href={`mailto:${siteConfig.rfqContact.email}`} className="hover:text-alf-red">
+                <Link
+                  href={`mailto:${siteConfig.rfqContact.email}`}
+                  className="hover:text-alf-red"
+                >
                   {siteConfig.rfqContact.email}
                 </Link>
               </ContactRow>
               <ContactRow icon={<Mail className="h-3.5 w-3.5" />}>
-                <Link href={`mailto:${siteConfig.careersEmail}`} className="hover:text-alf-red">
+                <Link
+                  href={`mailto:${siteConfig.careersEmail}`}
+                  className="hover:text-alf-red"
+                >
                   {siteConfig.careersEmail}
                 </Link>
               </ContactRow>
@@ -87,8 +129,13 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-7 text-xs text-white/50">
-          <div>© {new Date().getFullYear()} ALF Engineering Pvt Ltd. All rights reserved.</div>
-          <div className="font-heading uppercase tracking-[0.14em]">ALF Engineering Pvt Ltd</div>
+          <div>
+            © {new Date().getFullYear()} ALF Engineering Pvt Ltd. All rights
+            reserved.
+          </div>
+          <div className="font-heading uppercase tracking-[0.14em]">
+            ALF Engineering Pvt Ltd
+          </div>
         </div>
       </div>
     </footer>

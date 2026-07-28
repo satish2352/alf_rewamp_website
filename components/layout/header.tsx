@@ -12,7 +12,12 @@ import { cn } from "@/lib/utils";
 import { MobileNav } from "./mobile-nav";
 
 /** Shared spring for the sliding nav pills — snappy, never bouncy. */
-const PILL = { type: "spring", stiffness: 450, damping: 40, mass: 0.7 } as const;
+const PILL = {
+  type: "spring",
+  stiffness: 450,
+  damping: 40,
+  mass: 0.7,
+} as const;
 
 export function Header() {
   const pathname = usePathname();
@@ -46,7 +51,7 @@ export function Header() {
           "absolute inset-0 -z-10 transition-all duration-500 ease-out",
           scrolled
             ? "bg-alf-cream/95 shadow-[0_10px_30px_-22px_rgba(10,10,10,0.45)] backdrop-blur-xl backdrop-saturate-150"
-            : "bg-alf-cream"
+            : "bg-alf-cream",
         )}
       >
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-alf-cream-border to-transparent" />
@@ -67,7 +72,7 @@ export function Header() {
         className={cn(
           // Wider than the page container so the island reaches toward the edges
           "mx-auto w-full max-w-[1760px] px-4 transition-[padding] duration-500 ease-out sm:px-6 2xl:px-10",
-          scrolled ? "py-2" : "py-3"
+          scrolled ? "py-2" : "py-3",
         )}
       >
         {/* ── Floating island · gradient border shell ─────────────── */}
@@ -77,7 +82,7 @@ export function Header() {
             "bg-[linear-gradient(115deg,rgba(215,25,32,0.55)_0%,rgba(232,224,210,0.95)_22%,rgba(232,224,210,0.95)_72%,rgba(215,25,32,0.45)_100%)]",
             scrolled
               ? "shadow-[0_24px_54px_-28px_rgba(10,10,10,0.45),0_18px_50px_-14px_rgba(255,89,101,0.45),0_4px_16px_-4px_rgba(215,25,32,0.35)]"
-              : "shadow-[0_18px_44px_-28px_rgba(10,10,10,0.4),0_16px_44px_-16px_rgba(255,89,101,0.38),0_4px_14px_-6px_rgba(215,25,32,0.28)]"
+              : "shadow-[0_18px_44px_-28px_rgba(10,10,10,0.4),0_16px_44px_-16px_rgba(255,89,101,0.38),0_4px_14px_-6px_rgba(215,25,32,0.28)]",
           )}
         >
           <div
@@ -87,7 +92,7 @@ export function Header() {
               "bg-white/95 backdrop-blur-2xl backdrop-saturate-[1.8]",
               "shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]",
               "transition-[height,background-color] duration-500 ease-out",
-              scrolled ? "h-[60px]" : "h-[70px]"
+              scrolled ? "h-[60px]" : "h-[70px]",
             )}
           >
             {/* Inset top highlight — gives the glass a lit edge */}
@@ -106,7 +111,7 @@ export function Header() {
                 <span
                   className={cn(
                     "block origin-left transition-transform duration-500 ease-out",
-                    scrolled ? "scale-[0.9]" : "scale-100"
+                    scrolled ? "scale-[0.9]" : "scale-100",
                   )}
                 >
                   <AlfMark />
@@ -139,7 +144,9 @@ export function Header() {
                     className={cn(
                       "relative whitespace-nowrap rounded-full px-2.5 py-2.5 font-heading text-[13px] font-semibold leading-none 2xl:px-3.5 2xl:text-[15px]",
                       "transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alf-red/45",
-                      active ? "text-white" : "text-alf-text/80 hover:text-alf-ink"
+                      active
+                        ? "text-white"
+                        : "text-alf-text/80 hover:text-alf-ink",
                     )}
                   >
                     {active && (

@@ -25,16 +25,16 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const container: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.11, delayChildren: 0.12 } },
+  show: { transition: { staggerChildren: 0.07, delayChildren: 0.02 } },
 };
 
 const rise: Variants = {
-  hidden: { opacity: 0, y: 26, filter: "blur(8px)" },
+  hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
   show: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.85, ease: EASE },
+    transition: { duration: 0.6, ease: EASE },
   },
 };
 
@@ -117,7 +117,10 @@ export function Hero({
       />
 
       {/* ── Layer 3 · Texture, structure, vignette ──────────────────── */}
-      <div aria-hidden className="alf-blueprint-center absolute inset-0 -z-10" />
+      <div
+        aria-hidden
+        className="alf-blueprint-center absolute inset-0 -z-10"
+      />
       <div
         aria-hidden
         className="alf-noise absolute inset-0 -z-10 opacity-[0.15] mix-blend-overlay"
@@ -219,7 +222,7 @@ export function Hero({
                     "h-[3px] rounded-full transition-all duration-500 ease-out",
                     i === active
                       ? "w-10 bg-alf-red shadow-[0_0_12px_rgba(215,25,32,0.7)]"
-                      : "w-4 bg-white/25"
+                      : "w-4 bg-white/25",
                   )}
                 />
               ))}

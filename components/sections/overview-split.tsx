@@ -12,7 +12,7 @@ const BORDER =
 
 export function OverviewSplit() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#FAFAFA] pb-20 pt-14 md:pt-16 lg:pb-[120px] lg:pt-20">
+    <section className="relative isolate overflow-hidden bg-[#FAFAFA] pb-0 pt-14 md:pt-16 lg:pt-20">
       <div className="container">
         {/* Photo left, floating card overlapping from the right */}
         <div className="relative lg:grid lg:grid-cols-12 lg:items-start lg:pb-[56px]">
@@ -26,7 +26,7 @@ export function OverviewSplit() {
               {/* 3:2, exactly as the reference */}
               <div className="group relative aspect-[3/2] overflow-hidden rounded-[12px]">
                 <Image
-                  src="/images/alf/wp9616411c_05.jpg"
+                  src="/images/alf/hd.png"
                   alt="Robotic welding line for automotive chassis"
                   fill
                   quality={90}

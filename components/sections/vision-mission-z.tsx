@@ -44,11 +44,11 @@ export function VisionMissionZ() {
       />
       <span
         aria-hidden
-        className="animate-alf-drift pointer-events-none absolute -left-40 top-1/3 -z-20 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.10)_0%,transparent_68%)] blur-3xl"
+        className="hidden md:block animate-alf-drift pointer-events-none absolute -left-40 top-1/3 -z-20 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.10)_0%,transparent_68%)] blur-3xl"
       />
       <span
         aria-hidden
-        className="animate-alf-float pointer-events-none absolute -right-36 bottom-0 -z-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.08)_0%,transparent_66%)] blur-3xl"
+        className="hidden md:block animate-alf-float pointer-events-none absolute -right-36 bottom-0 -z-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.08)_0%,transparent_66%)] blur-3xl"
       />
       <span
         aria-hidden

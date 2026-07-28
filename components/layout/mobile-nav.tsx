@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -14,11 +14,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { navItems } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { lockScroll, unlockScroll } from "@/lib/lenis";
 
 export function MobileNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
+  // Radix locks the body, but Lenis drives its own loop — stop it too
+  useEffect(() => {
+    if (open) lockScroll();
+    else unlockScroll();
+    return () => unlockScroll();
+  }, [open]);
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -31,26 +39,26 @@ export function MobileNav() {
             "group relative inline-flex h-12 w-12 items-center justify-center rounded-full xl:hidden",
             "border border-alf-cream-border bg-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur",
             "transition-all duration-300 hover:border-alf-red/40 hover:shadow-[0_10px_24px_-14px_rgba(215,25,32,0.8)]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alf-red/45 focus-visible:ring-offset-2"
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alf-red/45 focus-visible:ring-offset-2",
           )}
         >
           <span className="relative block h-[14px] w-[20px]">
             <span
               className={cn(
                 "absolute left-0 h-[2px] rounded-full bg-alf-ink transition-all duration-300 ease-out",
-                open ? "top-[6px] w-full rotate-45" : "top-0 w-full"
+                open ? "top-[6px] w-full rotate-45" : "top-0 w-full",
               )}
             />
             <span
               className={cn(
                 "absolute left-0 top-[6px] h-[2px] rounded-full bg-alf-red transition-all duration-300 ease-out",
-                open ? "w-0 opacity-0" : "w-[13px] group-hover:w-full"
+                open ? "w-0 opacity-0" : "w-[13px] group-hover:w-full",
               )}
             />
             <span
               className={cn(
                 "absolute left-0 h-[2px] rounded-full bg-alf-ink transition-all duration-300 ease-out",
-                open ? "top-[6px] w-full -rotate-45" : "top-[12px] w-full"
+                open ? "top-[6px] w-full -rotate-45" : "top-[12px] w-full",
               )}
             />
           </span>
@@ -61,7 +69,7 @@ export function MobileNav() {
         side="right"
         className={cn(
           "w-full border-l-0 bg-white p-0 sm:max-w-md",
-          "[&>button]:right-6 [&>button]:top-6 [&>button]:z-20 [&>button]:rounded-full [&>button]:p-2 [&>button]:text-alf-ink [&>button]:transition-colors [&>button]:hover:bg-alf-surface"
+          "[&>button]:right-6 [&>button]:top-6 [&>button]:z-20 [&>button]:rounded-full [&>button]:p-2 [&>button]:text-alf-ink [&>button]:transition-colors [&>button]:hover:bg-alf-surface",
         )}
       >
         <SheetTitle className="sr-only">Site navigation</SheetTitle>
@@ -109,7 +117,7 @@ export function MobileNav() {
                       "font-heading text-[16px] font-semibold transition-all duration-300",
                       active
                         ? "bg-[linear-gradient(100deg,rgba(215,25,32,0.12)_0%,rgba(215,25,32,0.03)_100%)] text-alf-red"
-                        : "text-alf-text hover:bg-alf-surface hover:pl-6"
+                        : "text-alf-text hover:bg-alf-surface hover:pl-6",
                     )}
                   >
                     {active && (
@@ -125,7 +133,7 @@ export function MobileNav() {
                         "h-4 w-4 transition-all duration-300",
                         active
                           ? "text-alf-red opacity-100"
-                          : "-translate-x-1 text-alf-text/40 opacity-0 group-hover/item:translate-x-0 group-hover/item:opacity-100"
+                          : "-translate-x-1 text-alf-text/40 opacity-0 group-hover/item:translate-x-0 group-hover/item:opacity-100",
                       )}
                     />
                   </Link>

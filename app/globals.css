@@ -60,6 +60,20 @@
   h3 { @apply text-sub; }
 }
 
+@layer base {
+  /* Touch devices: every button-like control clears the 44px tap minimum.
+     Inline links inside copy are display:inline, so they are unaffected. */
+  @media (hover: none) and (pointer: coarse) {
+    button,
+    a[class*="inline-flex"],
+    a[class*="flex"],
+    [role="tab"],
+    [role="button"] {
+      min-height: 44px;
+    }
+  }
+}
+
 @layer components {
   /* Eyebrow label used on every section */
   .eyebrow {

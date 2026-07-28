@@ -104,7 +104,7 @@ export function CoreStrengths() {
   const detail = capabilities.find((c) => c.id === open);
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#FAFAFA] py-16 md:py-20">
+    <section className="relative isolate overflow-hidden bg-[#FAFAFA] pb-14 pt-16 md:pb-16 md:pt-20">
       {/* ── Clean industrial field ───────────────────────── */}
       <span
         aria-hidden
@@ -112,11 +112,11 @@ export function CoreStrengths() {
       />
       <span
         aria-hidden
-        className="animate-alf-drift pointer-events-none absolute -right-40 top-0 -z-20 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.10)_0%,transparent_68%)] blur-3xl"
+        className="hidden md:block animate-alf-drift pointer-events-none absolute -right-40 top-0 -z-20 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.10)_0%,transparent_68%)] blur-3xl"
       />
       <span
         aria-hidden
-        className="animate-alf-float pointer-events-none absolute -left-32 bottom-0 -z-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.08)_0%,transparent_66%)] blur-3xl"
+        className="hidden md:block animate-alf-float pointer-events-none absolute -left-32 bottom-0 -z-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(227,30,36,0.08)_0%,transparent_66%)] blur-3xl"
       />
       <span
         aria-hidden

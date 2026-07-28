@@ -23,23 +23,22 @@ export function SectionHead({
       className={cn(
         "max-w-[760px] mb-10 md:mb-12",
         align === "center" ? "mx-auto text-center" : "text-left",
-        className
+        className,
       )}
     >
-      {eyebrow && <div className={cn("eyebrow", align === "center" && "justify-center")}>{eyebrow}</div>}
-      <h2
-        className={cn(
-          "mt-3",
-          invert ? "text-white" : "text-alf-ink"
-        )}
-      >
+      {eyebrow && (
+        <div className={cn("eyebrow", align === "center" && "justify-center")}>
+          {eyebrow}
+        </div>
+      )}
+      <h2 className={cn("mt-3", invert ? "text-white" : "text-alf-ink")}>
         {title}
       </h2>
       {description && (
         <p
           className={cn(
             "mt-3 text-[17px] leading-relaxed",
-            invert ? "text-white/70" : "text-muted-foreground"
+            invert ? "text-white/70" : "text-muted-foreground",
           )}
         >
           {description}
