@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/sections/page-header";
+import { PageHero } from "@/components/sections/page-hero";
 import { SplitSection } from "@/components/sections/split-section";
 import { ProcessFlow } from "@/components/sections/process-flow";
 import { StatsStrip } from "@/components/sections/stats-strip";
@@ -9,12 +9,7 @@ import { SectionHead } from "@/components/common/section-head";
 import { Reveal } from "@/components/common/reveal";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  CircleDot,
-  Layers,
-  TrendingUp,
-  CheckCircle2,
-} from "lucide-react";
+import { CircleDot, Layers, TrendingUp, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Product Design — FSS Full Service Supplier · Chassis Engineering",
@@ -31,8 +26,7 @@ const engineeringOffices = [
     region: "West" as const,
     city: "Nashik",
     capability: "Hydroforming design centre & product engineering hub.",
-    image:
-      "/images/alf/wp9616411c_05.jpg",
+    image: "/images/alf/wp9616411c_05.jpg",
     mapPosition: { left: "0%", top: "0%" },
   },
   {
@@ -43,8 +37,7 @@ const engineeringOffices = [
     region: "West" as const,
     city: "Pune",
     capability: "Engineering team supporting chassis & PHS programs.",
-    image:
-      "/images/alf/wpf6ec91fd_05.jpg",
+    image: "/images/alf/wpf6ec91fd_05.jpg",
     mapPosition: { left: "0%", top: "0%" },
   },
   {
@@ -55,8 +48,7 @@ const engineeringOffices = [
     region: "West" as const,
     city: "Global",
     capability: "Engineering support and tool design partnerships.",
-    image:
-      "/images/alf/wp89d4b1f5_05.jpg",
+    image: "/images/alf/wp89d4b1f5_05.jpg",
     mapPosition: { left: "0%", top: "0%" },
   },
   {
@@ -67,8 +59,7 @@ const engineeringOffices = [
     region: "West" as const,
     city: "Global",
     capability: "Long-term partnerships with leading OEMs.",
-    image:
-      "/images/alf/wp1a2f9e51_05.jpg",
+    image: "/images/alf/wp1a2f9e51_05.jpg",
     mapPosition: { left: "0%", top: "0%" },
   },
 ];
@@ -76,17 +67,11 @@ const engineeringOffices = [
 export default function ProductDesignPage() {
   return (
     <>
-      <PageHeader
+      <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Product Design" }]}
-        title={
-          <>
-            Product
-            <br />
-            <span className="alf-accent-gradient">Design</span>
-          </>
-        }
+        titleTop="Product"
+        titleAccent="Design"
         lead="As a Full Service Supplier (FSS), ALF specializes in Product Design and Development — providing end-to-end solutions from concept to production."
-        image="/images/alf/wpf5a889c1.jpg"
       />
 
       <SplitSection
@@ -95,15 +80,18 @@ export default function ProductDesignPage() {
         body={
           <>
             <p>
-              ALF has started a separate <strong>Product Engineering function</strong>{" "}
-              to support customers in the area of Chassis Engineering. ALF
-              already has a very strong manufacturing base and experience in the
-              area of Chassis parts manufacturing spanning over{" "}
-              <strong>4 decades</strong>.
+              ALF has started a separate{" "}
+              <strong>Product Engineering function</strong> to support customers
+              in the area of Chassis Engineering. ALF already has a very strong
+              manufacturing base and experience in the area of Chassis parts
+              manufacturing spanning over <strong>4 decades</strong>.
             </p>
             <p>
               ALF is known for its commitment and{" "}
-              <strong>frugal manufacturing techniques coupled with consistent good quality</strong>{" "}
+              <strong>
+                frugal manufacturing techniques coupled with consistent good
+                quality
+              </strong>{" "}
               over years of industry challenges / needs.
             </p>
             <p className="font-heading font-bold text-alf-red">
@@ -212,11 +200,27 @@ export default function ProductDesignPage() {
           />
           <ProcessFlow
             steps={[
-              { num: "01", title: "Concept Idea", desc: "Voice of customer & requirements" },
+              {
+                num: "01",
+                title: "Concept Idea",
+                desc: "Voice of customer & requirements",
+              },
               { num: "02", title: "Design & Sim", desc: "CAD modelling & FEA" },
-              { num: "03", title: "Tool Development", desc: "DFM-aligned tool design" },
-              { num: "04", title: "Prototype & Trial", desc: "First Time Right validation" },
-              { num: "05", title: "Production Launch", desc: "Ramp at suitable plant" },
+              {
+                num: "03",
+                title: "Tool Development",
+                desc: "DFM-aligned tool design",
+              },
+              {
+                num: "04",
+                title: "Prototype & Trial",
+                desc: "First Time Right validation",
+              },
+              {
+                num: "05",
+                title: "Production Launch",
+                desc: "Ramp at suitable plant",
+              },
             ]}
           />
         </div>
@@ -259,10 +263,22 @@ export default function ProductDesignPage() {
           <Reveal>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { name: "ALTAIR", body: "Hyperform & Inspireform — non-linear dynamic feasibility analysis." },
-                { name: "NX", body: "Unigraphics NX for advanced tool & product modelling." },
-                { name: "CATIA", body: "Dassault Systèmes CATIA — high precision & manufacturability." },
-                { name: "AutoCAD", body: "Detail drawings, GD&T and engineering documentation." },
+                {
+                  name: "ALTAIR",
+                  body: "Hyperform & Inspireform — non-linear dynamic feasibility analysis.",
+                },
+                {
+                  name: "NX",
+                  body: "Unigraphics NX for advanced tool & product modelling.",
+                },
+                {
+                  name: "CATIA",
+                  body: "Dassault Systèmes CATIA — high precision & manufacturability.",
+                },
+                {
+                  name: "AutoCAD",
+                  body: "Detail drawings, GD&T and engineering documentation.",
+                },
               ].map((s) => (
                 <Card key={s.name} className="p-7 text-center">
                   <h3 className="text-alf-red">{s.name}</h3>
@@ -303,4 +319,3 @@ function FssCard({
     </div>
   );
 }
-

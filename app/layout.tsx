@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { SmoothScroll } from "@/components/common/smooth-scroll";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -71,8 +72,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       <body className="min-h-screen overflow-x-hidden bg-background">
+        <SmoothScroll />
         <Header />
-        <main className="pt-[76px]">{children}</main>
+        {/* 3px progress rail + 24px gutter + 72px floating nav island */}
+        <main className="pt-[99px]">{children}</main>
         <Footer />
       </body>
     </html>

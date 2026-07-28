@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHeader } from "@/components/sections/page-header";
+import { PageHero } from "@/components/sections/page-hero";
 import { SplitSection } from "@/components/sections/split-section";
 import { ProcessFlow } from "@/components/sections/process-flow";
 import { CtaStrip } from "@/components/sections/cta-strip";
@@ -42,17 +42,27 @@ const presses = [
 export default function HydroformingPage() {
   return (
     <>
-      <PageHeader
+      <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Hydroforming" }]}
-        title={
-          <>
-            Hydroforming
-            <br />
-            <span className="alf-accent-gradient">Technology</span>
-          </>
-        }
+        titleTop="Hydroforming"
+        titleAccent="Technology"
         lead="ALF has state-of-the-art hydroforming facilities to engineer and develop complex, high strength and lightweight tubular components — for chassis, suspension and beyond."
-        image="/images/alf/wpf5a889c1.jpg"
+        stats={[
+          { icon: "CircleDot", value: 7, label: "Hydroforming Presses" },
+          {
+            icon: "Gauge",
+            value: 5000,
+            plain: true,
+            suffix: "T",
+            label: "Maximum Press Capacity",
+          },
+          {
+            icon: "Layers",
+            value: 150,
+            suffix: "+",
+            label: "Chassis Variants",
+          },
+        ]}
       />
 
       {/* Chassis experience + table */}
@@ -125,10 +135,11 @@ export default function HydroformingPage() {
         <div className="container max-w-[1120px]">
           <Reveal>
             <p className="pullquote">
-              &ldquo;ALF&apos;s stated business idea in Hydroforming is to make the
-              technology and resultant components an enabler that will in turn
-              allow ALF to propose and supply complete assemblies that create
-              value for the customer, and aid in our market growth.&rdquo;
+              &ldquo;ALF&apos;s stated business idea in Hydroforming is to make
+              the technology and resultant components an enabler that will in
+              turn allow ALF to propose and supply complete assemblies that
+              create value for the customer, and aid in our market
+              growth.&rdquo;
             </p>
           </Reveal>
         </div>
@@ -144,7 +155,11 @@ export default function HydroformingPage() {
           />
           <ProcessFlow
             steps={[
-              { num: "01", title: "Concept", desc: "Existing model & load case" },
+              {
+                num: "01",
+                title: "Concept",
+                desc: "Existing model & load case",
+              },
               { num: "02", title: "Simulation", desc: "ALTAIR HyperForm" },
               { num: "03", title: "Tool Design", desc: "NX, CATIA, AutoCAD" },
               { num: "04", title: "Prototype", desc: "First Time Right" },
@@ -240,10 +255,9 @@ export default function HydroformingPage() {
                 title="Tool Design"
                 body={
                   <>
-                    Done in-house using{" "}
-                    <strong>Unigraphics NX4, CATIA</strong> and{" "}
-                    <strong>AutoCAD</strong>. All tools manufactured in India at
-                    reputed toolrooms.
+                    Done in-house using <strong>Unigraphics NX4, CATIA</strong>{" "}
+                    and <strong>AutoCAD</strong>. All tools manufactured in
+                    India at reputed toolrooms.
                   </>
                 }
               />
@@ -319,12 +333,27 @@ export default function HydroformingPage() {
           <Reveal>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
               {[
-                { icon: <Shield className="h-6 w-6" />, label: "High Strength" },
+                {
+                  icon: <Shield className="h-6 w-6" />,
+                  label: "High Strength",
+                },
                 { icon: <Feather className="h-6 w-6" />, label: "Lightweight" },
-                { icon: <Hexagon className="h-6 w-6" />, label: "Complex Geometry" },
-                { icon: <Award className="h-6 w-6" />, label: "High Quality & Consistency" },
-                { icon: <TrendingUp className="h-6 w-6" />, label: "Better Performance" },
-                { icon: <Gauge className="h-6 w-6" />, label: "Improved Fuel Efficiency" },
+                {
+                  icon: <Hexagon className="h-6 w-6" />,
+                  label: "Complex Geometry",
+                },
+                {
+                  icon: <Award className="h-6 w-6" />,
+                  label: "High Quality & Consistency",
+                },
+                {
+                  icon: <TrendingUp className="h-6 w-6" />,
+                  label: "Better Performance",
+                },
+                {
+                  icon: <Gauge className="h-6 w-6" />,
+                  label: "Improved Fuel Efficiency",
+                },
               ].map((b) => (
                 <Card key={b.label} className="p-6 text-center">
                   <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-alf-red/10 text-alf-red">

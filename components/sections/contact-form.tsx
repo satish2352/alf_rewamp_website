@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,44 +35,77 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border-2 border-alf-red/20 bg-alf-red/[0.03] p-8 text-center md:p-10">
-        <h3 className="text-alf-red">Thank you</h3>
-        <p className="mt-2 text-muted-foreground">
-          Your message has been received. We will be in touch shortly.
+      <div className="flex flex-col items-center rounded-[24px] border border-[#E31E24]/20 bg-[linear-gradient(180deg,rgba(227,30,36,0.06)_0%,transparent_100%)] p-10 text-center">
+        <span
+          aria-hidden
+          className="grid h-16 w-16 place-items-center rounded-full bg-[linear-gradient(140deg,#E31E24_0%,#B11217_100%)] text-white shadow-[0_20px_36px_-16px_rgba(227,30,36,0.95)]"
+        >
+          <Check className="h-7 w-7" strokeWidth={2.5} />
+        </span>
+        <h3 className="mt-6 text-[24px] font-extrabold tracking-[-0.03em] text-[#111111]">
+          Thank you
+        </h3>
+        <p className="mt-3 max-w-[400px] text-[15px] leading-[1.8] text-[#666666]">
+          Your message has been received. Our team will be in touch shortly.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+      <div className="grid gap-3.5 sm:grid-cols-2">
         <Field id="name" label="Name *">
-          <Input id="name" type="text" required />
+          <Input
+            className="h-[46px] rounded-xl"
+            id="name"
+            type="text"
+            required
+          />
         </Field>
         <Field id="designation" label="Designation">
-          <Input id="designation" type="text" />
+          <Input className="h-[46px] rounded-xl" id="designation" type="text" />
         </Field>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3.5 sm:grid-cols-2">
         <Field id="company" label="Company Name *">
-          <Input id="company" type="text" required />
+          <Input
+            className="h-[46px] rounded-xl"
+            id="company"
+            type="text"
+            required
+          />
         </Field>
         <Field id="email" label="Email Address *">
-          <Input id="email" type="email" required />
+          <Input
+            className="h-[46px] rounded-xl"
+            id="email"
+            type="email"
+            required
+          />
         </Field>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3.5 sm:grid-cols-2">
         <Field id="phone" label="Phone Number *">
-          <Input id="phone" type="tel" required />
+          <Input
+            className="h-[46px] rounded-xl"
+            id="phone"
+            type="tel"
+            required
+          />
         </Field>
         <Field id="subject" label="Subject *">
-          <Input id="subject" type="text" required />
+          <Input
+            className="h-[46px] rounded-xl"
+            id="subject"
+            type="text"
+            required
+          />
         </Field>
       </div>
       <Field id="interest" label="Requirement / Product Interested In">
         <Select>
-          <SelectTrigger id="interest">
+          <SelectTrigger className="h-[46px] rounded-xl" id="interest">
             <SelectValue placeholder="Select a product" />
           </SelectTrigger>
           <SelectContent>
@@ -85,13 +118,22 @@ export function ContactForm() {
         </Select>
       </Field>
       <Field id="message" label="Your Message *">
-        <Textarea id="message" required />
+        <Textarea className="min-h-[110px] rounded-xl" id="message" required />
       </Field>
-      <label className="flex items-center gap-2.5 text-sm text-muted-foreground">
-        <input type="checkbox" required className="h-4 w-4 accent-alf-red" />
+      <label className="mt-1 flex items-center gap-3 text-[14px] text-[#666666]">
+        <input
+          type="checkbox"
+          required
+          className="h-[18px] w-[18px] rounded accent-[#E31E24]"
+        />
         I agree to the Privacy Policy
       </label>
-      <Button type="submit" size="lg" className="mt-2 self-start">
+
+      <Button
+        type="submit"
+        size="lg"
+        className="group/send mt-2 h-[50px] self-start rounded-full px-7 shadow-[0_22px_44px_-18px_rgba(227,30,36,0.95)]"
+      >
         Send Message
         <ArrowRight className="btn-arrow h-4 w-4" />
       </Button>
@@ -110,7 +152,10 @@ function Field({
 }) {
   return (
     <div>
-      <Label htmlFor={id} className="mb-2 block">
+      <Label
+        htmlFor={id}
+        className="mb-2 block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666]"
+      >
         {label}
       </Label>
       {children}

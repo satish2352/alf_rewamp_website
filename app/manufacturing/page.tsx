@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/sections/page-header";
+import { PageHero } from "@/components/sections/page-hero";
 import { SplitSection } from "@/components/sections/split-section";
 import { ProcessFlow } from "@/components/sections/process-flow";
 import { CertificationsRow } from "@/components/sections/certifications-row";
@@ -21,17 +21,21 @@ export const metadata: Metadata = {
 export default function ManufacturingPage() {
   return (
     <>
-      <PageHeader
+      <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Manufacturing" }]}
-        title={
-          <>
-            Manufacturing
-            <br />
-            <span className="alf-accent-gradient">Excellence</span>
-          </>
-        }
+        titleTop="Manufacturing"
+        titleAccent="Excellence"
         lead="Equipped with world-class infrastructure and advanced technology, we deliver high quality automotive components with precision and consistency."
-        image="/images/alf/wpf5a889c1.jpg"
+        stats={[
+          {
+            icon: "Factory",
+            value: 14,
+            suffix: "+",
+            label: "Manufacturing Facilities",
+          },
+          { icon: "Zap", value: 12, suffix: "+", label: "3D Laser Machines" },
+          { icon: "CircleDot", value: 7, label: "Hydroforming Presses" },
+        ]}
       />
 
       {/* Quality Policy pullquote */}
@@ -57,9 +61,9 @@ export default function ManufacturingPage() {
           <>
             <p>
               ALF has integrated facilities, with dedicated production lines for
-              the manufacture of chassis&apos; for various vehicles. Assembly lines
-              are also installed for mass production of suspension and other
-              assemblies.
+              the manufacture of chassis&apos; for various vehicles. Assembly
+              lines are also installed for mass production of suspension and
+              other assemblies.
             </p>
             <p>
               ALF has attained a high level of competence and score in mass
@@ -129,7 +133,7 @@ export default function ManufacturingPage() {
                   >
                     {c}
                   </span>
-                )
+                ),
               )}
             </div>
           </>
@@ -275,11 +279,27 @@ export default function ManufacturingPage() {
           />
           <ProcessFlow
             steps={[
-              { num: "01", title: "Material", desc: "Raw material inspection & planning" },
-              { num: "02", title: "Forming", desc: "Pressing, stamping, hydroforming" },
-              { num: "03", title: "Cut & Bend", desc: "3D laser cutting & CNC bending" },
+              {
+                num: "01",
+                title: "Material",
+                desc: "Raw material inspection & planning",
+              },
+              {
+                num: "02",
+                title: "Forming",
+                desc: "Pressing, stamping, hydroforming",
+              },
+              {
+                num: "03",
+                title: "Cut & Bend",
+                desc: "3D laser cutting & CNC bending",
+              },
               { num: "04", title: "Weld", desc: "Robotic welding cells" },
-              { num: "05", title: "Coat & Ship", desc: "Surface treatment & dispatch" },
+              {
+                num: "05",
+                title: "Coat & Ship",
+                desc: "Surface treatment & dispatch",
+              },
             ]}
           />
         </div>
@@ -322,7 +342,8 @@ export default function ManufacturingPage() {
       <CertificationsRow
         title={
           <>
-            All ALF Plants Are IATF Certified · <span className="text-alf-red">EMS · OHSAS</span>
+            All ALF Plants Are IATF Certified ·{" "}
+            <span className="text-alf-red">EMS · OHSAS</span>
           </>
         }
         description="All ALF plants are IATF Certified, as also for EMS and OHSAS."

@@ -9,6 +9,8 @@ type Props = {
   suffix?: string;
   duration?: number;
   className?: string;
+  /* Years and the like must not pick up a thousands separator */
+  plain?: boolean;
 };
 
 export function Counter({
@@ -17,6 +19,7 @@ export function Counter({
   suffix = "",
   duration = 1400,
   className,
+  plain = false,
 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
@@ -39,7 +42,7 @@ export function Counter({
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {value.toLocaleString()}
+      {plain ? value : value.toLocaleString()}
       {suffix}
     </span>
   );

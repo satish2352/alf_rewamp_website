@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PageHeader } from "@/components/sections/page-header";
+import { PageHero } from "@/components/sections/page-hero";
 import { SplitSection } from "@/components/sections/split-section";
 import { ProductGrid } from "@/components/sections/product-grid";
 import { CtaStrip } from "@/components/sections/cta-strip";
@@ -29,17 +29,11 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
-      <PageHeader
+      <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}
-        title={
-          <>
-            Built For
-            <br />
-            <span className="alf-accent-gradient">Excellence</span>
-          </>
-        }
+        titleTop="Built For"
+        titleAccent="Excellence"
         lead="ALF Engineering specializes in manufacturing high strength, precision engineered components and assemblies for the automotive industry — supplied directly as OE."
-        image="/images/alf/wpf5a889c1.jpg"
       />
 
       {/* Product category tags */}
@@ -241,4 +235,3 @@ export default function ProductsPage() {
     </>
   );
 }
-

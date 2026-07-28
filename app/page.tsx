@@ -33,7 +33,7 @@ const homePlants = plants.filter((p) =>
     "hosur-p1",
     "sricity",
     "khedcity",
-  ].includes(p.id)
+  ].includes(p.id),
 );
 
 export default function HomePage() {
@@ -45,7 +45,9 @@ export default function HomePage() {
           <>
             Engineering
             <br />
-            <span className="alf-accent-gradient">Tomorrow&apos;s Mobility</span>
+            <span className="alf-accent-gradient">
+              Tomorrow&apos;s Mobility
+            </span>
           </>
         }
         lead="A leading OE manufacturer of automotive chassis. ALF Engineering currently manufactures over 1,400 frames per day from its plants across India, and is the largest indigenous designer and developer of hydroformed components for the automotive industry."

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHeader } from "@/components/sections/page-header";
+import { PageHero } from "@/components/sections/page-hero";
 import { SplitSection } from "@/components/sections/split-section";
 import { ProcessFlow } from "@/components/sections/process-flow";
 import { CtaStrip } from "@/components/sections/cta-strip";
@@ -63,17 +63,11 @@ const equipment = [
 export default function HotFormingPage() {
   return (
     <>
-      <PageHeader
+      <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Hot Forming" }]}
-        title={
-          <>
-            Hot Forming
-            <br />
-            <span className="alf-accent-gradient">Technology</span>
-          </>
-        }
+        titleTop="Hot Forming"
+        titleAccent="Technology"
         lead="ALF has world-class Hot Forming capabilities with state-of-the-art equipment from global leaders AP&T, Benteler and ISGEC — to manufacture high strength, safety-critical automotive components."
-        image="/images/alf/wpf5a889c1.jpg"
       />
 
       {/* Khed City overview */}
@@ -98,7 +92,7 @@ export default function HotFormingPage() {
                   >
                     {c}
                   </span>
-                )
+                ),
               )}
             </div>
           </>
@@ -205,7 +199,9 @@ export default function HotFormingPage() {
             </p>
             <ul className="space-y-2.5">
               {[
-                <>Makes &gt; <strong>80 PHS tools per year</strong></>,
+                <>
+                  Makes &gt; <strong>80 PHS tools per year</strong>
+                </>,
                 "Manufactures hot forming dies for the last 13 Years",
                 "Global supplier of PHS tools",
                 "Plus conventional tools alongside PHS",
@@ -237,7 +233,11 @@ export default function HotFormingPage() {
               { num: "02", title: "Heating", desc: "850°C – 950°C" },
               { num: "03", title: "Transfer", desc: "< 10 sec" },
               { num: "04", title: "Forming", desc: "1200T press" },
-              { num: "05", title: "Trim & Inspect", desc: "Quench, water cool, laser trim" },
+              {
+                num: "05",
+                title: "Trim & Inspect",
+                desc: "Quench, water cool, laser trim",
+              },
             ]}
           />
         </div>
@@ -260,10 +260,7 @@ export default function HotFormingPage() {
                   "Improved crash performance",
                   "Consistent quality & repeatability",
                 ].map((p) => (
-                  <li
-                    key={p}
-                    className="flex gap-3 text-[16px] text-white/85"
-                  >
+                  <li key={p} className="flex gap-3 text-[16px] text-white/85">
                     <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-alf-red" />
                     <span>{p}</span>
                   </li>
@@ -282,10 +279,7 @@ export default function HotFormingPage() {
                   "Advanced High Strength Steel (AHSS)",
                   "Press Hardenable Steels (PHS)",
                 ].map((p) => (
-                  <li
-                    key={p}
-                    className="flex gap-3 text-[16px] text-white/85"
-                  >
+                  <li key={p} className="flex gap-3 text-[16px] text-white/85">
                     <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-alf-red" />
                     <span>{p}</span>
                   </li>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/sections/page-header";
+import { PageHero } from "@/components/sections/page-hero";
 import { IndiaMap } from "@/components/sections/india-map";
 import { PlantsGrid } from "@/components/sections/plants-grid";
 import { CtaStrip } from "@/components/sections/cta-strip";
-import { ContactForm } from "@/components/sections/contact-form";
+import { ContactPanel } from "@/components/sections/contact-panel";
 import { SectionHead } from "@/components/common/section-head";
 import { Reveal } from "@/components/common/reveal";
 import { Card } from "@/components/ui/card";
@@ -14,8 +14,7 @@ import { plants } from "@/lib/data/plants";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title:
-    "Contact Us — Corporate Office, 14 Plants Pan-India, RFQ, Careers",
+  title: "Contact Us — Corporate Office, 14 Plants Pan-India, RFQ, Careers",
   description:
     "Contact ALF Engineering — Corporate Office in Pune. 14 plants across Haridwar, Pantnagar, Nashik, Chakan, Khed City, Zaheerabad, Hosur, Sri City. RFQ: koshyninan@alfengineering.com. Careers: careers@alfengineering.com",
 };
@@ -23,17 +22,26 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
+      <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
-        title={
-          <>
-            Let&apos;s Build
-            <br />
-            <span className="alf-accent-gradient">Tomorrow Together</span>
-          </>
-        }
+        titleTop="Let's Build"
+        titleAccent="Tomorrow Together"
         lead="We are always excited to connect with customers, partners and industry experts. Reach out to us for enquiries, partnerships or any information."
-        image="/images/alf/wpf5a889c1.jpg"
+        stats={[
+          {
+            icon: "Factory",
+            value: 14,
+            suffix: "+",
+            label: "Facilities Across India",
+          },
+          {
+            icon: "Users",
+            value: 5000,
+            suffix: "+",
+            label: "Employees Pan India",
+          },
+          { icon: "Cog", value: 1700, suffix: "+", label: "Frames Per Day" },
+        ]}
       />
 
       <IndiaMap />
@@ -101,86 +109,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Message form + RFQ + Careers */}
-      <section className="py-16 md:py-20" id="message">
-        <div className="container">
-          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
-            <Reveal>
-              <div className="eyebrow">Send Us A Message</div>
-              <h2 className="mt-4">Tell Us About Your Programme</h2>
-              <p className="mt-4 text-lg text-muted-foreground">
-                Whether you have a question, require a solution, or want to
-                explore new opportunities — our team is here to help.
-              </p>
-              <div className="mt-8">
-                <ContactForm />
-              </div>
-            </Reveal>
-
-            <Reveal className="flex flex-col gap-5">
-              {/* RFQ */}
-              <Card id="rfq" className="border-l-4 border-l-alf-red p-8">
-                <Badge className="mb-4">RFQ Enquiries</Badge>
-                <h3>Submit a Request For Quote</h3>
-                <p className="mt-3 text-muted-foreground">
-                  All enquiries / RFQ&apos;s for our products from customers, may
-                  kindly be addressed to:
-                </p>
-                <div className="mt-4 rounded-xl bg-alf-surface p-5">
-                  <strong className="font-heading">
-                    {siteConfig.rfqContact.name}
-                  </strong>
-                  <br />
-                  <Link
-                    href={`mailto:${siteConfig.rfqContact.email}`}
-                    className="font-semibold text-alf-red hover:underline"
-                  >
-                    {siteConfig.rfqContact.email}
-                  </Link>
-                </div>
-              </Card>
-
-              {/* Careers */}
-              <Card id="careers" className="border-l-4 border-l-alf-red p-8">
-                <Badge className="mb-4">Careers</Badge>
-                <h3>Join the ALF Team</h3>
-                <p className="mt-3 text-muted-foreground">
-                  Candidates seeking employment may send their resumes to:
-                </p>
-                <div className="mt-4 rounded-xl bg-alf-surface p-5">
-                  <Link
-                    href={`mailto:${siteConfig.careersEmail}`}
-                    className="font-semibold text-alf-red hover:underline"
-                  >
-                    {siteConfig.careersEmail}
-                  </Link>
-                </div>
-              </Card>
-
-              {/* Direct contact */}
-              <Card className="p-8">
-                <Badge className="mb-4">Direct Contact</Badge>
-                <h3>Speak To Our Team</h3>
-                <div className="mt-4 space-y-3">
-                  <div className="flex items-center gap-3 text-base">
-                    <Phone className="h-4 w-4 text-alf-red" />
-                    <strong>{siteConfig.phone}</strong>
-                  </div>
-                  <div className="flex items-center gap-3 text-base">
-                    <Globe className="h-4 w-4 text-alf-red" />
-                    <Link
-                      href="https://www.alfengineering.com"
-                      className="hover:text-alf-red"
-                    >
-                      www.alfengineering.com
-                    </Link>
-                  </div>
-                </div>
-              </Card>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <ContactPanel />
 
       <CtaStrip
         eyebrow="Let's Build Tomorrow's Mobility Together"
